@@ -1,0 +1,460 @@
+html_content = '''<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小王保险 - 购买页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .product-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .product-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .product-content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .product-image {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-details {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .product-price {
+            font-size: 2.8rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-price span {
+            font-size: 1.5rem;
+            margin-left: 10px;
+            color: #7f8c8d;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            color: #34495e;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-purchase {
+            background-color: #27ae60;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .btn-purchase:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39,174,96,0.3);
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+            transition: color 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: #e74c3c;
+        }
+        
+        .modal-header {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .modal-header h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+        }
+        
+        .btn-login {
+            background-color: #3498db;
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-login:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52,152,219,0.3);
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1rem;
+            display: none;
+        }
+        
+        .success-modal-content {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .success-icon {
+            font-size: 4rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        .success-message {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .student-name {
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 1.3rem;
+        }
+        
+        .price-display {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        
+        @media (max-width: 768px) {
+            .product-content {
+                flex-direction: column;
+            }
+            
+            .product-header h1 {
+                font-size: 2rem;
+            }
+            
+            .product-price {
+                font-size: 2.2rem;
+            }
+            
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="product-header">
+            <h1>小王保险</h1>
+            <p>为您提供全方位的500保障服务</p>
+        </div>
+        
+        <div class="product-content">
+            <div class="product-image">
+                <img src="Weixin Image_20260206143630_91_3.jpg" alt="小王保险产品图">
+            </div>
+            
+            <div class="product-details">
+                <h2>小王保险</h2>
+                <p class="product-description">
+                    小王保险第五版震撼上市，保险，就找小王保险，夜鹭用了都说好！详情请点击下方购买或咨询老板谈海涛
+                </p>
+                
+                <div class="product-price">
+                    114514元 <span>（考试分数抵扣）</span>
+                </div>
+                
+                <button id="purchaseBtn" class="btn btn-purchase">立即购买</button>
+                <p style="color: #7f8c8d; font-size: 0.9rem;">
+                    购买前请确保您已了解什么是深深杀意
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2>请登录您的账户</h2>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名（姓名）</label>
+                    <input type="text" id="username" required placeholder="请输入您的姓名">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" required placeholder="请输入您的密码">
+                </div>
+                <div class="error-message" id="loginError"></div>
+                <button type="submit" class="btn btn-login">确认购买</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 成功模态框 -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="success-icon">✓</div>
+            <div class="modal-header">
+                <h2>购买成功！</h2>
+            </div>
+            <div class="success-message">
+                <p>恭喜 <span id="successUsername" class="student-name"></span>，您已成功购买小王保险！</p>
+                <p>支付金额：<span class="price-display">114514元</span></p>
+                <p>已从您的考试分数中扣除相应金额。你不清醒</p>
+            </div>
+            <button id="closeSuccessBtn" class="btn btn-login">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 用户凭证数据（来自六年级10班密码表）
+        const userCredentials = {
+            "蔡沁怡": "5J8tGtad",
+            "曹艺馨": "5J8tGasg",
+            "胡笑逸": "5J8tGdsa",
+            "黄浅": "5J8tGksd",
+            "姜诺琪": "5J8tGjsn",
+            "潘悦": "5J8tGdff",
+            "钱颖": "5J8tGjdf",
+            "孙彦歆": "5J8tGlpo",
+            "汪蕴芝": "5J8tGkds",
+            "王宝萱": "5J8tG012",
+            "王心妤": "5J8tG23f",
+            "王奕谦": "5J8tGn28",
+            "吴辰雨": "5J8tGnm1",
+            "席羽溪": "5J8tG09m",
+            "夏伊菲": "5J8tG30c",
+            "赵梓晴": "5J8tGdd3",
+            "钟子涵": "5J8tGa12",
+            "周乐怡": "5J8tGvdv",
+            "白子曦": "5J8tGnjg",
+            "曹浩然": "5J8tGjpj",
+            "陈宇睿": "5J8tG1jg",
+            "窦浩宇": "5J8tGXdf",
+            "黄智轩": "5J8tGdef",
+            "姜莱": "5J8tGRft",
+            "康恺": "5J8tGCrf",
+            "李彦辰": "5J8tGAwe",
+            "陆铭宇": "5J8tGQpm",
+            "闵恒煦": "5J8tGERt",
+            "彭峻熙": "5J8tGGhI",
+            "秦尔泰": "5J8tG24g",
+            "苏钧灏": "5J8tG7nb",
+            "孙一凡": "5J8tG1bf",
+            "陶奕鸣": "5J8tG6Gh",
+            "王宝荻": "5J8tGC98",
+            "王嘉郴": "5J8tGS23",
+            "王喻杨": "5J8tG0G3",
+            "卫弘耀": "5J8tGPdf",
+            "徐翊然": "5J8tG4Gh",
+            "叶子杨": "yzy131103",
+            "余承骏": "5J8tGHjk",
+            "朱忆宁": "5J8tGLop"
+        };
+
+        // 获取DOM元素
+        const purchaseBtn = document.getElementById('purchaseBtn');
+        const loginModal = document.getElementById('loginModal');
+        const successModal = document.getElementById('successModal');
+        const closeButtons = document.getElementsByClassName('close-modal');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+        const successUsername = document.getElementById('successUsername');
+        const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+
+        // 打开登录模态框
+        purchaseBtn.addEventListener('click', function() {
+            loginModal.style.display = 'flex';
+            loginError.style.display = 'none';
+            loginForm.reset();
+        });
+
+        // 关闭模态框
+        for (let i = 0; i < closeButtons.length; i++) {
+            closeButtons[i].addEventListener('click', function() {
+                loginModal.style.display = 'none';
+                successModal.style.display = 'none';
+            });
+        }
+
+        // 关闭成功模态框
+        closeSuccessBtn.addEventListener('click', function() {
+            successModal.style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(event) {
+            if (event.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (event.target === successModal) {
+                successModal.style.display = 'none';
+            }
+        });
+
+        // 登录表单提交处理
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            // 验证用户名和密码
+            if (userCredentials.hasOwnProperty(username)) {
+                if (userCredentials[username] === password) {
+                    // 验证成功，显示成功模态框
+                    successUsername.textContent = username;
+                    loginModal.style.display = 'none';
+                    successModal.style.display = 'flex';
+                } else {
+                    // 密码错误
+                    loginError.textContent = '没有拿到得分点，拒绝了';
+                    loginError.style.display = 'block';
+                }
+            } else {
+                // 用户名不存在
+                loginError.textContent = '用户名不存在，请垂询老谈';
+                loginError.style.display = 'block';
+            }
+        });
+
+        // 添加页面加载动画效果
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(function() {
+                document.body.style.opacity = '1';
+            }, 300);
+        });
+    </script>
+</body>
+</html>'''
